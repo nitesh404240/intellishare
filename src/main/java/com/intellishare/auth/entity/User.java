@@ -1,5 +1,6 @@
 package com.intellishare.auth.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -14,12 +15,23 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+@JsonIgnoreProperties({
+        "password",
+        "authorities",
+        "accountNonLocked",
+        "accountNonExpired",
+        "credentialsNonExpired",
+        "enabled",
+        "hibernateLazyInitializer",
+        "handler"
+})
 @Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 @Table(name = "users")
+
 public class User implements UserDetails {
 
     @Id

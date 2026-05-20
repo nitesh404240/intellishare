@@ -1,11 +1,15 @@
+
 spring:
   application:
     name: intellishare-backend
 
+  profiles:
+    active: local
+
   datasource:
     url: jdbc:mysql://localhost:3306/intellishare_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
     username: root
-    password: kartar@1234        # ← change this to your MySQL password
+    password: kartar@1234
 
   jpa:
     hibernate:
@@ -14,11 +18,17 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
+        default_batch_fetch_size: 20
 
 server:
   port: 8080
 
-
 jwt:
   secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
   expiration-ms: 86400000
+
+aws:
+  accessKey: ${AWS_ACCESS_KEY}
+  secretKey: ${AWS_SECRET_KEY}
+  region: us-east-1
+  bucketName: intellishare-files

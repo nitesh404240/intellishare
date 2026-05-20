@@ -13,6 +13,13 @@ target/
 *.iml
 *.ipr
 
+target/
+.idea/
+*.iml
+
+src/main/resources/application-local.yml
+.env
+
 ### Eclipse ###
 .apt_generated
 .classpath
